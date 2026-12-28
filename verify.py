@@ -1,4 +1,4 @@
-"""Audit a complete sorting network with unrestricted binary inputs."""
+"""Verify a complete sorting network with unrestricted binary inputs."""
 
 import argparse
 import json
