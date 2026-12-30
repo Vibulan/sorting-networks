@@ -123,21 +123,17 @@ The 507-comparator merger has depth 14 on its own. Overlapping it with the colum
 
 ## Verify the Circuits
 
-Use Python 3.10 or later. On Linux or macOS, run these commands from the repository root.
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run this command from the repository root to check all three networks.
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 verify.py
-python3 verify.py --width 96
+uv run --project verifier verifier/verify.py results/*.json
 ```
 
-The first run of `verify.py` checks both 100-input networks. The second checks the 96-input network. You should see three lines ending in `inversion formula UNSAT`.
+Expect three lines ending in `inversion formula UNSAT`. The [verifier guide](verifier/README.md) explains how to check your own networks and generate independently checkable LRAT certificates.
 
 ### How verification works
 
-[verify.py](verify.py) reads the wire count (`N`), comparator count (`L`), claimed depth (`D`), and ordered list of zero-based wire pairs (`nw`). It recomputes the size and depth, then uses [PySAT](https://pysathq.github.io/) to ask [CaDiCaL](https://github.com/arminbiere/cadical) whether any binary input produces a 1 immediately followed by a 0 in the output.
+[verify.py](verifier/verify.py) reads the wire count (`N`), optional comparator count (`L`), optional depth (`D`), and ordered list of zero-based wire pairs (`nw`). It recomputes the size and depth, then uses [PySAT](https://pysathq.github.io/) to ask [CaDiCaL](https://github.com/arminbiere/cadical) whether any binary input produces a 1 immediately followed by a 0 in the output.
 
 The **zero-one principle** explains why binary inputs suffice. Suppose two adjacent outputs were out of order. Use the larger value as a threshold, mapping every value below it to 0 and everything else to 1. The two outputs become 1 and 0. Applying the threshold before or after a comparison gives the same result, so thresholding the original input would produce a binary counterexample. An `UNSAT` result rules out every such counterexample and establishes correctness for all totally ordered inputs.
 

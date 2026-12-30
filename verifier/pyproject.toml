@@ -1,0 +1,6 @@
+[project]
+name = "sorting-network-verifier"
+version = "0.1.0"
+description = "Check sorting networks with SAT and optional LRAT certificates"
+requires-python = ">=3.10"
+dependencies = ["python-sat==1.9.dev27"]
